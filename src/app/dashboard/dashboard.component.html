@@ -1,0 +1,60 @@
+<div class="dashboard">
+
+  <header>
+    <h1>Vital Signs</h1>
+  </header>
+
+  <div class="cards">
+
+    <mat-card class="status-card"
+              [class.detected]="presence"
+              [class.good]="presence">
+      <mat-icon>person</mat-icon>
+      <div class="label">Presence</div>
+      <div class="value">{{ presence ? 'Detected' : 'None' }}</div>
+    </mat-card>
+
+    <mat-card class="status-card"
+              [class.bad]="isRespAbnormal">
+      <mat-icon>air</mat-icon>
+      <div class="label">Respiration RPM</div>
+      <div class="value">{{ rpm }}</div>
+    </mat-card>
+
+    <mat-card class="status-card"
+              [class.bad]="isBpmAbnormal">
+      <mat-icon>favorite</mat-icon>
+      <div class="label">Heart Rate (BPM)</div>
+      <div class="value">{{ bpm }}</div>
+      <div class="flag">{{ bpmFlag }}</div>
+    </mat-card>
+
+    <mat-card class="status-card">
+      <mat-icon>timeline</mat-icon>
+      <div class="label">HRV</div>
+      <div class="value">{{ hrv | number:'1.3-3' }}</div>
+    </mat-card>
+
+    <mat-card class="status-card">
+      <mat-icon>pin_drop</mat-icon>
+      <div class="label">Distance</div>
+      <div class="value">{{ distance | number:'1.1-1' }} m</div>
+    </mat-card>
+
+  </div>
+
+  <div class="waveform-container">
+
+    <div class="chart-block">
+      <h3>Respiration</h3>
+      <canvas #respCanvas></canvas>
+    </div>
+
+    <div class="chart-block">
+      <h3>Heart (ECG)</h3>
+      <canvas #heartCanvas></canvas>
+    </div>
+
+  </div>
+
+</div>
